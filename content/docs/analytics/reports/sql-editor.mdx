@@ -1,0 +1,80 @@
+---
+title: SQL Editor
+description: Write your own SQL queries against your Huckleberry data and save them as reports.
+---
+
+The SQL editor is for people who are comfortable with SQL and want more
+control than the visual builder gives. You write a query, run it against your
+organization's data, and save it as a report you can come back to and share.
+
+<Callout type="info">
+The SQL editor is an add-on to Reports. If you don't see **Advanced (SQL)**
+in the report builder, contact [Huckleberry support](/docs#getting-in-touch)
+to ask about it.
+</Callout>
+
+## Open the editor
+
+In the report builder, switch from **Basic (visual)** to **Advanced (SQL)**.
+
+![The SQL editor: the table list on the left, the query in the middle and the results below](/images/reports/10-sql-editor.png)
+
+- **Tables** lists the tables you can query. Expand a table to see its columns,
+  each with its type and a short description. Click a name to add it to the
+  query at the cursor, and use **Search tables and columns** to find one.
+- **Examples** loads a ready-made query to start from, such as **Total cost by
+  site** or **Monthly cost trend**. It replaces what's in the editor; press
+  Ctrl+Z (Cmd+Z on a Mac) to undo.
+- Select **Run**, or press Ctrl+Enter (Cmd+Enter on a Mac), to run the query.
+  **Results** shows the rows, and **Download CSV** exports them.
+
+## What you can query
+
+| Table | What it holds |
+| --- | --- |
+| `utility_bills` | One row per bill line, with the same bills as the Utility Bills page: bill month, service dates, site, service type, vendor, account, unit, cost, usage and currency. |
+| `bill_line_items` | The charges on each bill line, by charge category. |
+| `milestones` | The energy-saving measures recorded on your sites. |
+| `site_survey_answers` | Your sites' answers to the site survey. |
+| `sites` | Your sites and their locations. |
+| `connector_readings` | Readings from your connected meters. |
+
+Each table follows the same access rules as the rest of Huckleberry: you only
+see your organization's data, and only the sites and data you have access to.
+
+<Callout type="warn">
+Add up cost within one currency at a time, and add up `total_usage` only over
+consumption rows of a single unit (use `is_consumption` and `unit_code`). A
+demand line's quantity is a reading, not usage.
+</Callout>
+
+## What the editor allows
+
+Your query is never run exactly as typed: Huckleberry checks it and runs its
+own copy, limited to your organization's data. That means:
+
+- **One `SELECT` query at a time.** Queries that change data aren't allowed.
+- **Only the listed tables and columns.** A query that names anything else is
+  refused, with a message explaining why.
+- **Only the listed functions.** The **Functions** section of the table list
+  shows the functions you can use.
+
+| Limit | Value |
+| --- | --- |
+| Rows returned | Up to 1,000 |
+| Time to run | Up to 15 seconds |
+| Query length | Up to 10,000 characters |
+| Columns | Up to 100 |
+| Queries running at once | 1 per person |
+
+If a query takes too long, narrow the months or the sites it covers.
+
+## Save a query as a report
+
+Select **Save as report** and give the query a name and an optional
+description. It appears in your reports library with an **Advanced** badge.
+You can open, edit, share and delete it like any other report, and copy it
+with **Save as…** under **More**.
+
+Reports written in SQL can't be scheduled and don't have a PDF dashboard. To
+email a report on a schedule, build it in the visual builder.
