@@ -17,6 +17,11 @@ your connected building systems.
 
 The top of the page sums up every site, then lists them one by one.
 
+If your buildings have been outlined on a map, a **Campus** card at the top
+shows them from above, coloured by status: **All live**, **Needs attention**
+or **Alarm**, with how much of each building's equipment is live. Click a
+building to jump straight to its floor plans.
+
 ![Facility Management overview: headline figures and the list of sites and buildings](/images/facility-management/01-overview.png)
 
 - **Headline figures** &mdash; active alarms, open faults with their
@@ -53,9 +58,9 @@ marked **excluded · in parent meter**, so their energy isn't counted twice.
   being handled, such as a repair being verified or a fault clearing. Filter
   by severity with **High**, **Medium** and **Low**.
 
-Cost estimates are a range. Where a unit's size (tonnage) isn't recorded,
-Huckleberry assumes a typical size and says so. Add the tonnage to the
-equipment record to narrow the range.
+Cost estimates are a range. See [How a fault's cost is
+estimated](#how-a-faults-cost-is-estimated) for what goes into them and how to
+narrow them.
 
 ## Fault detection coverage
 
@@ -124,6 +129,15 @@ stale, overridden, disabled or no data. Select a pin or an equipment symbol
 for details. Zoom with Ctrl and scroll (or pinch), drag to pan, and use
 **Full screen** for a closer look.
 
+HVAC equipment is drawn with its own symbol: rooftop units, air handlers, VAV
+boxes, fans, pumps, valves and dampers, as well as thermostats and return air
+grilles. Hover over a symbol that's linked to a live point to see its current
+value.
+
+On an aerial view of a site, each building's name carries an arrow (↗). Click
+it to open that building's floor plan. Labels stay readable as you zoom in
+and out.
+
 ### Faults
 
 ![A site's open faults with severity, impact so far and status](/images/facility-management/09-site-faults.png)
@@ -133,9 +147,57 @@ each has been open. Select a fault to see what it means and where it stands.
 
 ![A fault's detail: what it means, its repair progress and its impact so far](/images/facility-management/10-fault-detail.png)
 
-The detail explains the fault in plain language, including the usual causes.
-It also shows progress: once a repair is recorded, the fault closes on its
-own after enough clean checks, and starts over if the problem comes back.
+The detail explains the fault in plain language, including the usual causes,
+and shows:
+
+- **Detected** &mdash; the evidence that triggered it.
+- **Progress** &mdash; where the fault stands and what it's waiting for.
+- **Impact so far** &mdash; its estimated cost, with
+  [how it was worked out](#how-a-faults-cost-is-estimated).
+
+Once a repair is recorded, the fault closes on its own after enough clean
+checks, and starts over if the problem comes back. Its status tells you how
+far along it is:
+
+- **Clearing** &mdash; the problem has stopped and Huckleberry is confirming
+  it, for example **Clearing: 2 of 3 clean checks** or **Clearing: 15 min to
+  go**.
+- **Verifying repair** &mdash; a repair was recorded and Huckleberry is
+  watching to make sure it holds, for example **Verifying repair: 5 of 24
+  hours**.
+
+You can still resolve a fault by hand while a repair is being verified.
+Huckleberry asks you to confirm with **Resolve anyway**.
+
+### How a fault's cost is estimated
+
+Most faults waste energy, so Huckleberry puts a cost on them: a range such as
+**$120&ndash;$750 so far**. Open a fault and look under **How we estimated
+this** to see the calculation step by step: the unit's size, the power it
+draws, how much of that is wasted, for how long, and the price of that energy.
+
+The price comes from your own utility bills wherever possible. If a site has no
+bills, or none for that fuel, the fault is priced from the site's utility
+tariff or from typical local tariffs, and the cost says so.
+
+Short notes under a cost tell you what was assumed:
+
+- **Assumes a 5-ton unit; add tonnage to narrow** &mdash; the unit's cooling
+  size isn't on file.
+- **Assumes a typical heater size; add heating input (MBH) to narrow** &mdash;
+  the heater's size isn't on file.
+- **No utility rate to price this** or **No gas bills to price this** &mdash;
+  the wasted energy is known, so it's shown with its carbon, but there's no
+  price to apply.
+
+To narrow a range, add the unit's tonnage or **Heating input (MBH)** on its
+**Technical Data** tab in [Equipment](/docs/profiles/equipment).
+
+Some faults show no cost (**&mdash;**), with the reason underneath. For
+example, a sensor fault has no direct energy cost, a controls issue may make
+equipment use less energy rather than more, and an airflow problem is costed
+on the air handler instead of each box it serves. Totals list how many faults
+couldn't be priced.
 
 The site page also has its own **FDD coverage**, a utility drift check
 against weather-normalized usage, and the site's **Alarms**.

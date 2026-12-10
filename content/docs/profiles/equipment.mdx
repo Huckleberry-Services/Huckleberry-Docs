@@ -1,17 +1,86 @@
 ---
 title: Equipment
-description: View and work with equipment across your facilities, including specifications and history.
+description: Your equipment inventory, with specifications, faults, trends, runtime, condition and remaining life for every unit.
 ---
 
-You can view and work with equipment across your facilities, including
-specifications and history. Having this information in one place helps
-maintenance teams and analysts work from the same data.
+Equipment brings everything Huckleberry knows about each unit into one place:
+what it is, how it's running, what's wrong with it and how much life it has
+left. Huckleberry pulls equipment from your connected building systems (such as
+Niagara) and from records you maintain, so maintenance teams and analysts work
+from the same data.
 
-- Searchable lists of your equipment.
-- Equipment details pulled together from your various data sources.
+Open **Profiles &rarr; Equipment**.
 
-Huckleberry pulls equipment information from connected building systems (such
-as Niagara) as well as other records you maintain.
+## The equipment list
+
+Choose one or more **Sites** and a **Status** (**Non Archived**, **Archived**
+or **All**), then **Apply Filter**. Each row shows where the unit's data comes
+from, whether it's live, whether it has a controls graphic, its tag, system and
+equipment type, when it was last serviced and more.
+
+- **Create Equipment** &mdash; add a unit that isn't in a connected system.
+- **Export** &mdash; download the list for the selected sites to Excel or CSV.
+  Meters aren't included.
+
+## A unit's page
+
+Select a unit to open it. Its tabs:
+
+- **Edit Details** &mdash; name, location, type, install year and condition
+  inputs (see [Condition &amp; lifecycle](#condition--lifecycle)). If you can
+  only view, this tab is called **Details**.
+- **Technical Data** &mdash; specifications such as cooling size (tonnage) and
+  **Heating input (MBH)**. Filling these in sharpens fault
+  [cost estimates](/docs/dashboards/facility-management#how-a-faults-cost-is-estimated)
+  and the condition score.
+- **Change Log** &mdash; who changed what, and when.
+- **Faults** &mdash; the unit's faults, with their estimated cost and status.
+- **Trends** &mdash; charts of the unit's points over time.
+- **Graphic** &mdash; the unit's own controls graphic from your building
+  system (see [Equipment Graphics](/docs/dashboards/facility-management/equipment-graphics)).
+- **Runtime** &mdash; how hard the unit is working.
+- **Condition &amp; lifecycle** &mdash; how worn it is and when it's likely to
+  need replacing.
+
+## Runtime
+
+Pick **30 days**, **90 days** or **1 year** to see how many hours a day the
+unit ran and was called to run, how many times it started and how long it
+spent in a fault. A unit running far more than it's being asked to, or
+starting and stopping constantly, is worth a look.
+
+## Condition &amp; lifecycle
+
+Huckleberry scores each unit's condition from **0 to 100**. **A higher score
+means worse condition:** **Good**, **Fair**, **Worn** or **Poor**.
+
+- **Replacement horizon** &mdash; **Replace now**, **Replace in 1&ndash;2
+  years**, **Replace in 3&ndash;5 years** or **5+ years**.
+- **What's raising the score** &mdash; the measured inputs pushing it up.
+- **Confidence** &mdash; how much information the score is based on, and
+  **To improve this score**, the details that would make it more reliable.
+- **Score history** &mdash; how the score has moved over time. A new point is
+  recorded overnight whenever the score changes.
+- **Lifecycle** &mdash; age, expected life, how much of it is used and how
+  much remains, and the refrigerant.
+- **Preventive maintenance** &mdash; **Up to date**, **Due soon**,
+  **Overdue** or **Never serviced**.
+
+If the horizon says **Can't calculate: add install year**, add the
+install year on **Edit Details**.
+
+### Make the score more accurate
+
+On **Edit Details** you can record what you know about a unit:
+
+- **Refrigerant**.
+- **Criticality** &mdash; how much a failure matters, from **Low** (an
+  inconvenience) to **High** (it stops critical operations).
+- **Surveyed condition** &mdash; a technician's rating from **1 &middot;
+  Excellent** to **5 &middot; Failing**, with the **Survey date**.
+- **Condition flags** &mdash; **R-22 refrigerant leak** or **Cracked heat
+  exchanger**. Either one moves the unit to **Replace now**, whatever its
+  score.
 
 See [Facility Management](/docs/dashboards/facility-management) for how
 equipment appears in live monitoring.
