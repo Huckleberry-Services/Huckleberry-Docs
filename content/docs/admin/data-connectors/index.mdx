@@ -1,11 +1,18 @@
 ---
 title: Data Connectors
-description: Connect meters and other data sources so Huckleberry imports their readings automatically.
+description: Connect meters and other data sources so Huckleberry imports their readings automatically, and check at a glance that every feed is healthy.
 ---
 
 Data Connectors bring readings from your meters and other systems into
 Huckleberry automatically, so you don't have to export and upload data by hand.
 Find them under **Admin &rarr; Data Connectors**.
+
+<Callout type="info">
+Huckleberry sets up most connectors for you. If your team wants to add its own
+[eGauge meters](/docs/admin/data-connectors/egauge), ask us to turn on
+connector setup for your account. Without it, you can still see every
+connector and how it's doing, as described below.
+</Callout>
 
 ## Available connectors
 
@@ -13,7 +20,53 @@ Find them under **Admin &rarr; Data Connectors**.
   eGauge energy or water meter and import its interval readings, with history
   backfilled automatically.
 
-More connectors will be documented here as they roll out.
+Huckleberry also connects building systems, utility accounts, file imports and
+other sources on your behalf. They show up on the same page, so you can keep an
+eye on them alongside your own.
 
+## Is everything coming in?
+
+The Data Connectors page answers that at a glance.
+
+- **Needs attention** &mdash; connectors with a problem, such as a failing or
+  partly failing sync, data that's gone stale, meter readings that are overdue
+  or a login that no longer works. Click the button to show only those
+  connectors.
+- **Data flow** &mdash; a map of where your data comes from, which connector
+  carries it and where it lands in Huckleberry. Choose a connector on the map to
+  see its details. For eGauge panels, tick **Show individual meters** to see
+  each circuit.
+- **List** &mdash; every connector with its type, status, last sync, last
+  meter reading and how often it runs.
+- **Search** &mdash; find a connector, a meter or a source field by name.
+
+Each meter also shows whether its readings are up to date: **Current**,
+**Overdue**, **Awaiting first reading**, **Monitoring paused** or **Alerts
+off**.
+
+## Look into a connector
+
+Choose **Inspect runs** on a connector to see its recent runs one by one: what
+it brought in, what it wrote and anything that failed. Open a run's log or the
+reading it saved to see exactly what happened.
+
+Open a connector for more detail:
+
+- **Sync log** &mdash; every run with its start time, status, and how many
+  readings it processed, wrote and couldn't use.
+- **Held readings** &mdash; readings Huckleberry set aside instead of saving,
+  for example because a value didn't make sense. They're kept so nothing is
+  lost while the problem is sorted out.
+
+A warning on a connector clears on its own after the next successful sync.
+
+If something looks wrong, [contact support](/docs/support). It helps to
+include the connector's name and roughly when the problem started.
+
+## Get told when something breaks
+
+To be told when a connector fails or its data goes stale, turn on
+**Data Connector Alerts** in
+[Notification Settings](/docs/admin/account-management/notification-settings).
 To send alerts and reports to Slack or Microsoft Teams, see
-[Notifications](/docs/admin/account-management/notifications).
+[Slack &amp; Teams](/docs/admin/account-management/notifications).

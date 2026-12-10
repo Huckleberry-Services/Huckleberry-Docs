@@ -1,19 +1,87 @@
 ---
 title: Environmental Footprint
-description: Carbon emissions and water usage analytics, with goals, trends and branded reports.
+description: Track your portfolio's carbon emissions and water use against a base year, see which sites are improving, and download branded reports.
 ---
 
-Environmental Footprint covers carbon emissions and water usage, with
-sustainability tracking. It has two views: **Water Footprint** and
-**Carbon Footprint**.
+Environmental Footprint shows how much carbon your portfolio emits and how much
+water it uses, how that compares with your base year, and which sites are
+driving the change. It's built from your utility bills, so it stays current as
+new bills arrive.
 
-- Annual + trailing-12-month trends (dual-axis tons + tons/sqft).
-- KPIs with prior-period arrows.
-- Goal tracking (base year vs current with performance line).
-- Month-aligned normalization for fair comparisons.
-- Unit-aware conversions (CCF, CF, gallons, etc.) with automatic base-year detection.
-- Invoice anomaly detection (with sensitivity control) that automatically excludes outliers from totals.
-- Missing-data banners for sites excluded from comparisons.
-- Top performers (efficiency and reduction) with medal badges.
-- Branded PDF exports for carbon and water (charts + KPIs + tables).
-- Boosters & detractors reference tables.
+Open **Environmental Footprint** from the **Dashboards** menu. The landing
+page has two cards, **Carbon Footprint** and **Water Footprint**, each with its
+headline figures. Select a card to open the full view.
+
+## Headline figures
+
+- **Carbon** &mdash; total CO₂ with its split by scope, and average pounds of
+  CO₂ per square foot.
+- **Water** &mdash; total usage in thousands of gallons, and average gallons
+  per square foot.
+
+Both cards also show progress against your base year: **Reduction vs base
+year** in green, or **Increase vs base year** in red if things have gone the
+wrong way.
+
+### Like-for-like comparisons
+
+The base-year comparison only includes sites with data in both periods, so a
+site that joined your portfolio, or is missing bills, doesn't skew the result.
+Under the figure, Huckleberry shows how many sites were compared and what share
+of the total they cover, and lists any sites left out of the comparison.
+
+## Filters
+
+At the top of the Carbon or Water view:
+
+- **Performance Period** &mdash; the months to report on.
+- **Groups**, **States** and **Locations** &mdash; narrow the view to part of
+  your portfolio.
+- **KPI** &mdash; show totals or an intensity, such as per square foot.
+- **Base Year** &mdash; Huckleberry picks one automatically (**Auto**), or
+  choose a year yourself. Goals and reductions are measured against it.
+
+Choose **Apply** to update the page, or **Reset Filters** to start over.
+Carbon can be shown in metric tonnes (the default), short tons or pounds.
+
+## What's on the page
+
+- **Footprint Trends** &mdash; annual and trailing-12-month totals, with
+  intensity per square foot alongside.
+- **KPIs** &mdash; the period's key figures, with arrows showing the change
+  from the previous period.
+- **Emissions by scope** (carbon) &mdash; Scope 1 (fuels burned on site, such
+  as natural gas) against Scope 2 (purchased electricity).
+- **Methodology &amp; emission factors** (carbon) &mdash; exactly how the
+  figures are calculated and which emission factors were used.
+- **Intensity vs Baseline** &mdash; your intensity against the base year. If
+  you've set a target, this becomes **Sustainability Goal** and shows your
+  progress towards it.
+- **Reduction by Year** &mdash; how much you've cut each year.
+- **Historical water savings** (water) &mdash; water saved year by year.
+
+### Which sites are making the difference
+
+Three rankings show where to look:
+
+- **Top Efficiency Performers** &mdash; the lowest intensity.
+- **Top Reduction Performers** &mdash; the biggest improvement since the base
+  year.
+- **Largest Increases** &mdash; the sites going the wrong way.
+
+Select a site to open its carbon intensity on its
+[site page](/docs/profiles/sites).
+
+## Data quality
+
+Months are lined up before comparing, so a period with a missing bill isn't
+compared against a full one. Notices at the top of the page tell you when:
+
+- some sites are left out of a comparison because they're missing data;
+- a bill looks unusual and has been left out of the totals so it doesn't
+  distort them.
+
+## Reports
+
+**Generate Report** creates a branded PDF of the carbon or water view, with
+its charts, KPIs and tables, ready to share with stakeholders.
