@@ -1,0 +1,124 @@
+---
+title: Sharing and Scheduling
+description: Share reports with colleagues and have them emailed as a PDF or spreadsheet every day, week or month.
+---
+
+Once a report is saved, you can share it with people in your organization and
+have it emailed to them on a schedule. Everyone sees the report with their own
+access to the data.
+
+## Share a report
+
+Open the report and select **Share**, or choose **Share** from the **…** menu
+in your reports library. Search for a colleague by name, choose their access
+and select **Add**.
+
+![The Share dialog, adding a colleague with Can view access](/images/reports/09-share.png)
+
+| Access | What they can do |
+| --- | --- |
+| **Can view** | Run, copy and export the report. |
+| **Can edit** | Also change what the report shows. |
+
+Things to know:
+
+- **Only people with access to your organization's account are listed.**
+- **Shared reports use each person's own access to the data.** Someone who
+  can see fewer sites than you sees numbers for their sites only, so their
+  totals can differ from yours.
+- **Only the owner can rename, share, delete or schedule a report.** Editors
+  can change what it shows.
+- **Shared reports appear in the other person's Shared with me tab.** You can
+  remove someone's access from the same dialog at any time.
+
+## Schedule a report by email
+
+Select **Schedule** on a saved report to have it emailed automatically. Each
+schedule has:
+
+- **Name**: so you can tell your schedules apart.
+- **Frequency**: **Daily**, **Weekly** (choose the day of the week) or
+  **Monthly** (choose a day from the 1st to the 30th, or the **Last day of the
+  month**). In shorter months, the 29th and 30th move to the month's last
+  day.
+- **Time** and **Time zone**: sends go out on the hour, in the time zone you
+  choose.
+- **Formats**: **PDF (the dashboard)**, **CSV (the data)**, or both.
+- **Recipients**: search for colleagues by name. If you leave the list empty,
+  the report goes to you only.
+
+The dialog shows the **Next sends**, so you can check the timing before you
+select **Create schedule**. A report can have more than one schedule, for
+example a weekly one for your team and a monthly one for leadership.
+
+<Callout type="info">
+Each recipient gets the report with their own access to the data. The CSV
+goes only to people who can see that data.
+</Callout>
+
+### The time frame moves with each send
+
+If the report uses **Last months** or **Year to date**, every scheduled email
+covers the months as of the day it's sent. A monthly report set to the last
+12 months always shows the latest 12 complete months. Reports with **Fixed
+months** always show the same months.
+
+Months are counted in UTC. A report sent late in the evening on the last day
+of a month, in a US time zone, already counts the next month as the current
+one. If that matters for your report, schedule it for the 1st or later.
+
+### Manage a schedule
+
+Open a schedule from the report to:
+
+- **Send me a test now**: emails the report to you only, to check how it
+  looks.
+- **Pause** or **Resume** it.
+- See its **Run history**: each send, who it went to, and the PDF that was
+  sent.
+- **Delete** it.
+
+Your reports library also has a **Schedules** tab listing all your schedules
+and their next send, and an **Activity** tab with each send and its status.
+
+If a schedule fails to send three times in a row, it's marked **Failing** and
+you get an email about it. If you lose access to a report's data, its
+schedules pause automatically.
+
+### What recipients get
+
+The email has the PDF and CSV attached. Very large files are linked from the
+email instead of attached. Recipients in your organization also get a link to
+open the PDF in Huckleberry.
+
+Every email has an unsubscribe link. Unsubscribing stops that report's emails
+to that address only, and the report's owner can see that the person
+unsubscribed. They can resubscribe from the same page if it was a mistake.
+
+## Settings for administrators
+
+Client administrators can control scheduled reports for the whole
+organization in **Account Management &rarr; Client Organization**, under
+**Scheduled report settings**:
+
+- **Scheduled reports**: turn scheduling on or off for the organization.
+- **Who may create schedules**: everyone who can edit Reports, or nobody.
+- **Schedule limit**: the most schedules the organization can have.
+  Paused schedules count toward it.
+- **Approved outside addresses**: email addresses outside your organization
+  that may receive scheduled reports, such as a consultant or an owner's
+  representative. Outside addresses get the PDF only, with no link into
+  Huckleberry.
+
+The same page has the **brand kit** used on every report PDF: your logos,
+primary, accent and secondary colors, the typefaces, the footer and "Prepared
+by" lines, and whether to show "Powered by Huckleberry". A sample page
+previews your changes before you save them.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Recipients per schedule | 25 |
+| Test sends | One every 5 minutes |
+| Reports written in the SQL editor | Can be shared, but not scheduled |

@@ -1,0 +1,215 @@
+---
+title: Reports
+description: Build your own reports from your utility data, start from a ready-made template, and turn any report into a branded PDF dashboard.
+---
+
+Reports lets you build your own reports from your Huckleberry data. You pick
+what to measure, how to group it and which months to look at, and you see the
+result as you build. Save a report and run it whenever you need fresh numbers,
+download it as a spreadsheet or a branded PDF, share it with colleagues, or
+have it emailed on a schedule.
+
+Reports is under **Analytics** in the sidebar.
+
+![The Reports library with two saved reports](/images/reports/01-library.png)
+
+<Callout type="info">
+Reports is an add-on. If your plan doesn't include it, the page shows a
+preview with **Ask about this feature**. If your organization has Reports but
+you can't open it, ask an administrator at your organization to give you
+access.
+</Callout>
+
+## Your reports library
+
+The **Reports** page lists your reports in two tabs:
+
+- **Owned by me** shows the reports you created, when each was last updated
+  and run, and whether it's scheduled.
+- **Shared with me** shows reports other people have shared with you, who
+  owns each one and whether you **Can view** or **Can edit** it.
+
+Select **Run** to open a report with fresh results. The **…** menu on each row
+has **Download CSV**, **Edit**, **Rename**, **Duplicate**, **Schedule**,
+**Share** and **Delete**. **Duplicate** makes an editable copy named "Copy of
+…", which is a quick way to start a variation of a report you like.
+
+If you have view-only access to Reports, you can run, export and copy the
+reports shared with you, but you can't create or change reports.
+
+## Start from a template
+
+Select **Start from a template** to pick a ready-made report. It opens in the
+builder as a new report: run it as is, change anything, and save it as your
+own.
+
+![The template gallery, grouped into Costs and Usage](/images/reports/02-templates.png)
+
+| Group | Template | What it shows |
+| --- | --- | --- |
+| Costs | **Cost by site vs the year before** | What each site cost over the last 12 months next to the same months a year earlier, with the change. |
+| Costs | **Monthly cost by service** | Your total utility cost each month for the last 12 months, split by electric, gas, water and other services. |
+| Costs | **Top 10 sites by cost this year** | The ten sites with the highest utility cost so far this year. |
+| Costs | **What each site pays per unit** | The average price each site paid per kWh, therm, gallon and so on over the last 12 months. |
+| Costs | **What your bills are made of** | Your bill charges over the last 12 months, split into usage, demand, taxes, late fees, credits and other charges. |
+| Usage | **Meter demand over time** | Confirmed kW readings by meter point from your connected meters. |
+| Usage | **Monthly electricity use** | Your total electricity use in kWh each month over the last 12 months. |
+| Usage | **Electricity use by site vs the year before** | Each site's kWh over the last 12 months next to the same months a year earlier. |
+| Savings | **Verified savings by project** | The measured savings of each whole-building savings analysis, with the percent and dollars saved. |
+| Savings | **Verified equipment savings by project** | The same, for equipment savings analyses. |
+| Projects | **Milestones by type and year started** | How many site milestones started saving in each year of the last 36 months, by type of measure. |
+| Projects | **Expected yearly reduction by milestone type** | The yearly reduction expected from recent milestones, by type of measure and unit. |
+| Sites | **Site survey answers** | How many of your sites gave each answer to each site survey question. |
+
+You only see templates for data you have access to.
+
+## Build a report
+
+Select **New report**, or **Start from scratch** on the template page. The
+builder has three parts: the fields on the left, the shelves at the top and a
+live preview underneath.
+
+![The report builder: the field list, and the Columns, Rows, Color, Detail and Filters shelves](/images/reports/03-builder.png)
+
+### 1. Choose your data
+
+Pick what the report is about from the **Data** list. You see the data you
+have access to elsewhere in Huckleberry:
+
+| Data | What it covers |
+| --- | --- |
+| **Utility bills** | Cost and usage from your utility bills, by bill month, with site, state, city, service type, vendor, account and unit. |
+| **Bill line items** | Bill charges split by category: usage, demand, taxes, other charges, late fees, adjustments and credits. |
+| **Milestones** | The energy-saving measures recorded on your sites, with their expected reductions. |
+| **Site survey** | Your sites' answers to the site survey. |
+| **M&V savings (Option C)** and **(Option B)** | Verified savings from your whole-building and equipment savings analyses. |
+| **Connector readings** | Demand and energy readings from your connected meters. |
+
+Changing the data starts the report over, so choose it first.
+
+### 2. Add fields to the shelves
+
+The field list has **Measures** (numbers the report adds up, such as Total
+cost or Total usage) and **Dimensions** (ways to group them, such as Time,
+Site or Service type). Click a field to add it, drag it onto a shelf, or use
+its **…** menu to choose the shelf. Use **Search fields** to find one quickly.
+
+| Shelf | What it does |
+| --- | --- |
+| **Columns** | The main grouping: the chart's axis and the table's first column. Time can be grouped by month, quarter or year. |
+| **Rows** | The measures: the numbers the report adds up. Each one is a column of the table. |
+| **Color** | A second grouping that splits a chart into series, for example one color per service type. |
+| **Detail** | More groupings. They split the table's rows. |
+| **Filters** | Narrow the rows. Choose values a field **is any of** or **is none of**. A row must match every filter to be counted. |
+
+Each measure is always calculated the same way: Total cost is a sum, Average
+cost per unit is an average, and so on, so you don't have to pick a
+calculation. Cost is always broken down by currency, so different currencies
+are never added together.
+
+### 3. Pick the months
+
+The date chip on the **Filters** shelf sets the months the report covers.
+Reports always use whole months, up to 36 at a time.
+
+![The date range options: Last months, Year to date and Fixed months](/images/reports/05-date-range.png)
+
+- **Last months** moves forward each time the report runs. Set the **Number of
+  months**. With **Include the current month** off, the range ends with the
+  last complete month. This is the default (the last 12 complete months).
+- **Year to date** runs from January of the current year through the current
+  month.
+- **Fixed months** covers the same months every time, for example January to
+  June 2026.
+
+Next to it, **Compare** adds an earlier period alongside each measure, with
+the change:
+
+- **Previous period**: the same number of months, just before the date range.
+- **Same period last year**: the same months, one year earlier.
+
+<Callout type="info">
+Utility bills often arrive a few weeks after the month they cover, so the
+most recent month can look low until all its bills are in. Leaving **Include
+the current month** off avoids showing a half-finished month.
+</Callout>
+
+### 4. Preview and choose how it looks
+
+The **Preview** updates as you build. Choose **Table**, **Bar**, **Line** or
+**Pivot**. Bar charts can show bars **Side by side**, **Stacked**, or as
+shares of **100%**. Turn on **Total row** to add totals, and click a column
+heading to sort.
+
+![The preview: a stacked bar chart of monthly cost by service, with the table underneath](/images/reports/04-preview.png)
+
+A report shows up to 1,000 rows. If more rows match, the report says so; add
+a filter or a coarser grouping to narrow it down.
+
+### 5. Save
+
+Give the report a name and select **Save**. You can add a description with
+**Add description**. **Download CSV** exports the current results to a
+spreadsheet at any time, saved or not.
+
+## View a saved report
+
+Open a saved report to see its latest results. The buttons at the top let you
+**Edit**, **Duplicate**, **Schedule**, **Share** or **Delete** it.
+
+![A saved report with its Results, Dashboard and Activity tabs](/images/reports/06-report-view.png)
+
+- **Results** shows the chart and table. Select **Run again** for fresh
+  numbers, or **Download CSV**.
+- **Dashboard** turns the report into a branded PDF. See below.
+- **Activity** lists changes to the report and its sharing, newest first.
+  Only the owner and editors see it.
+
+Numbers always reflect your own access to the data. If you can only see some
+sites, a report shows those sites only, even when someone else built it.
+
+## Turn a report into a PDF dashboard
+
+The **Dashboard** tab shows an on-screen preview of the report as a PDF, with
+your organization's branding. Select **Download PDF** to save it.
+
+![The Dashboard tab previewing a two-page PDF with a headline total and a chart](/images/reports/07-dashboard.png)
+
+Select **Edit layout** to change what's on each page:
+
+- Add a block with **+ Block**: a heading, a headline number, a chart, a
+  table, a text note, or a sources and method note.
+- Add pages with **+ Page**, and drag blocks to move or resize them.
+- Choose the **Page size** (Letter or A4), **Orientation**, **Style**, and
+  whether to add a **Cover page**.
+
+Select **Save layout** to keep your changes, or **Discard** to drop them.
+
+![Editing the dashboard layout, with the page settings on the right](/images/reports/08-dashboard-layout.png)
+
+Each PDF downloaded from a report is kept under **Past PDFs**, so you can find
+an earlier copy later.
+
+## Next steps
+
+- [Share and schedule reports](/docs/analytics/reports/sharing-and-scheduling)
+  with colleagues, or have them emailed every day, week or month.
+- Write your own queries in the
+  [SQL editor](/docs/analytics/reports/sql-editor), if your organization has
+  it.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Measures per report | 5 |
+| Groupings per report | 3 |
+| Filters per report | 10, with up to 50 values each |
+| Date range | Up to 36 whole months |
+| Rows shown | Up to 1,000 |
+| Reports running at once | 2 per person |
+
+If a report takes too long to run, narrow the date range or add a filter.
+Your organization may also have a limit on the number of saved reports. If
+you reach it, delete a report you no longer need, or contact
+[Huckleberry support](/docs#getting-in-touch) to raise it.
