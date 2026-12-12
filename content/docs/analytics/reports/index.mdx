@@ -107,6 +107,9 @@ cost per unit is an average, and so on, so you don't have to pick a
 calculation. Cost is always broken down by currency, so different currencies
 are never added together.
 
+Need a number that isn't in the list, such as cost per square foot? Select
+**New measure** to [create your own](/docs/analytics/reports/custom-measures).
+
 ### 3. Pick the months
 
 The date chip on the **Filters** shelf sets the months the report covers.
@@ -190,8 +193,42 @@ Select **Save layout** to keep your changes, or **Discard** to drop them.
 Each PDF downloaded from a report is kept under **Past PDFs**, so you can find
 an earlier copy later.
 
+### Charts with their own data
+
+A dashboard can show many charts, each with its own data, like a one-page
+summary. Add a chart block, choose it on the page, and under **Data** select
+**Own data**. Then pick:
+
+- **Chart type**: **Bar**, **Line**, **Area**, **Combo** (bars and a line,
+  each with its own measure), **Donut** (or pie) or **Gauge** (one total
+  against a target you type in).
+- **Data source**, **Measure** and **Group by**. The choices change with the
+  chart type: a line or area chart groups by time first, a donut takes one
+  grouping, and a gauge takes none.
+- **Date range**: **Same as report**, or months of the chart's own.
+- **Filters**: the chart's own filters, plus the report's filters if
+  **Also apply the report's filters** is on.
+
+![Editing a combo chart with its own data on a landscape dashboard](/images/reports/11-dashboard-chart-data.png)
+
+Leave **Report's chart** selected to show the report's own bar or line chart,
+as before. When you change a chart's type, anything the new type can't use is
+cleared, and a note under **Chart type** says what.
+
+A dashboard holds up to eight charts with their own data. For a wide page of
+charts, set **Orientation** to **Landscape** and put two or three charts in a
+row.
+
+![A landscape PDF page with six charts, each with its own data](/images/reports/12-dashboard-landscape.png)
+
+Every chart shows only the data the person viewing or receiving it can see.
+If a chart can't be drawn, for example because it took too long, the PDF
+shows a short reason in its place and the rest of the page is unaffected.
+
 ## Next steps
 
+- [Create custom measures](/docs/analytics/reports/custom-measures), such as
+  cost per square foot or electric share of cost.
 - [Share and schedule reports](/docs/analytics/reports/sharing-and-scheduling)
   with colleagues, or have them emailed every day, week or month.
 - Write your own queries in the
@@ -208,6 +245,7 @@ an earlier copy later.
 | Date range | Up to 36 whole months |
 | Rows shown | Up to 1,000 |
 | Reports running at once | 2 per person |
+| Charts with their own data | 8 per dashboard |
 
 If a report takes too long to run, narrow the date range or add a filter.
 Your organization may also have a limit on the number of saved reports. If
