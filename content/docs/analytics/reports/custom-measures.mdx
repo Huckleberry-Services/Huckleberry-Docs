@@ -1,0 +1,137 @@
+---
+title: Custom measures
+description: Create your own measures, such as cost per square foot or electric share of cost, and use them in any report, chart or PDF.
+---
+
+A custom measure is a number you define once and reuse: cost per square foot,
+electric share of cost, the median bill. Build it by filling in a sentence,
+picking a template or writing a formula. After you save it, it sits in the
+field list next to the built-in measures, for everyone at your organization
+who can build reports from the same data.
+
+You can create custom measures on **Utility bills** and **Bill line items**.
+
+## Create a measure
+
+1. In the report builder, select **New measure** above the measures in the
+   field list. In a dashboard chart with its own data, **New measure** is
+   under **Measure**.
+2. Build it in one of three tabs: **Guided**, **Formula** or **Templates**.
+3. Select **Test** to see the result for the report's months and filters.
+4. Give it a name, and choose the **Format**, **Decimals** and an optional
+   **Suffix**, such as "per sq ft".
+5. Save it. It's ready to add to your report.
+
+### Guided
+
+Fill in a sentence, such as *Total cost* **per** *square foot*, or *Total
+cost* **share of** *Total cost*, only *Electric*. The formula it writes is
+shown underneath. Select **Edit as formula** to take it further.
+
+### Templates
+
+Pick a common measure and change anything you like. You only see the ones
+your data supports.
+
+| Template | What it shows |
+| --- | --- |
+| **Cost per sq ft** | Total cost over the area of the sites that have one. |
+| **Usage per occupant** | Total usage over the occupancy of the sites. |
+| **Cost per site** | Total cost over the number of sites. |
+| **Electric share of cost** | How much of the total cost is for one service. |
+| **Cost per bill** | Total cost over the number of bill lines. |
+| **Cost spread** | How much bill line costs vary. |
+| **Median bill** | The middle bill line cost, which one large bill doesn't skew. |
+
+### Formula
+
+Write the measure the way you would in Excel or Power BI. Suggestions appear
+as you type, the function list on the right explains each function, and
+mistakes are underlined with a message that says what to fix.
+
+| To use | Write | Example |
+| --- | --- | --- |
+| Another measure | Its name in square brackets | `[Total cost]` |
+| A field of the bill | The field inside a function | `SUM(total_cost)` |
+| A field of the bill's site | `Sites[...]` inside a function | `SUM(Sites[area])` |
+| Text | Single quotes | `'Electric'` |
+| A date | `DATE` and the day | `DATE '2026-01-01'` |
+
+Some formulas to start from:
+
+| Measure | Formula |
+| --- | --- |
+| Cost per square foot | `DIVIDE(SUMIF(total_cost, Sites[area] > 0), SUM(Sites[area]))` |
+| Electric share of cost | `DIVIDE(SUMIF(total_cost, service_type = 'Electric'), SUM(total_cost))` |
+| Each row's share of the whole report | `DIVIDE([Total cost], TOTAL([Total cost]))` |
+| 90th percentile bill | `PERCENTILE(total_cost, 0.9)` |
+| Cost at office sites | `SUMIF(total_cost, Sites[building_type] = 'Office')` |
+
+There are functions for totals and conditions (`SUMIF`, `COUNTIF`), statistics
+(`MEDIAN`, `STDEV_S`, `CORREL`, `SLOPE`), math (`ROUND`, `POWER`, `LOG`,
+`CAGR`) and logic (`IF`, `CASE`, `COALESCE`).
+
+## How measures are calculated
+
+- **A measure is worked out again for every row and total.** Cost per square
+  foot in the total row is the total cost over the total area, not the sum of
+  the rows above it.
+- **Dividing by zero gives a blank**, not an error. So does anything else with
+  no answer, such as the square root of a negative number.
+- **A share shows as a percent.** Dividing one cost by another gives 17.9%,
+  not 0.179.
+- **Different currencies are never added together**, as with the built-in
+  measures.
+
+### Measures that use your sites
+
+`Sites[area]`, `Sites[occupancy]` and `Sites[building_type]` come from each
+site's profile.
+
+- Each site counts once per row, however many bills it has.
+- A report over past months uses the site's area and occupancy as they are
+  today.
+- Only sites with a bill in the row are counted.
+- Bills that aren't assigned to a site still count toward cost, but they add
+  no area or occupancy. **Test** tells you how many billed sites have a value,
+  and how many bill lines aren't on a site with one, so you can see what a
+  per-square-foot number leaves out.
+- `COUNT(Sites)` counts sites. `COUNTIF(...)` always counts bill lines, even
+  when its condition is about the site.
+
+You need access to your organization's site profiles to see or build these
+measures.
+
+## Change a measure
+
+Open the **…** menu next to a custom measure in the field list to **Edit**,
+**Duplicate** or **Archive** it. The person who made a measure, or an
+administrator, can change it. Anyone else who can build reports can duplicate
+it and change the copy.
+
+**Reports don't change on their own.** A report keeps the version of the
+measure it was saved with, including in scheduled emails. When a newer version
+exists, the report shows a notice in the builder. Select **Update to latest**
+and save to use it.
+
+- **Archive** hides a measure from the field list. Reports that use it keep
+  working. To bring it back, select **Archived** and then **Restore**.
+- **Turn off**, at the bottom of the edit panel, stops a measure everywhere at
+  once, including in reports that already use it. Use it when a measure is
+  wrong and nobody should rely on it. Only an administrator can turn it back
+  on.
+
+## Limits
+
+| Limit | Value |
+| --- | --- |
+| Active custom measures | 500 per organization |
+| Formula length | 4,096 characters |
+| Percentiles and medians | 2 per report |
+| Distinct counts | 2 per report |
+| `TOTAL` | 2 per report |
+| Measures built on other measures | 4 levels deep |
+
+Medians and percentiles take the longest to work out. If a report with several
+custom measures takes too long, shorten the date range or group by fewer
+fields.
