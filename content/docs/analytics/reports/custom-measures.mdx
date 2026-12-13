@@ -120,8 +120,11 @@ measures.
   by 9, even in a 12-month report.
 - Days are the calendar days in those months, not the billing days on each
   bill, so a cost per day is an average.
-- A filter in the sentence applies to the months too. *Total cost* per month,
-  only *Natural Gas*, divides by the months that have gas bills.
+- A year is 12 months that have bills, so 9 months count as 0.75 of a year.
+- A filter in the sentence applies to the months too. *Total cost* **per**
+  *month*, only *Natural Gas*, divides by the months that have gas bills.
+- In a formula, add a condition to count only the months that match, such as
+  `MONTHS(service_type = 'Natural Gas')`.
 - The total row counts each month once, however many sites were billed.
 
 ## Change a measure
