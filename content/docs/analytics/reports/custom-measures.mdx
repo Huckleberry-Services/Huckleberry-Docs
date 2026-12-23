@@ -28,6 +28,9 @@ Fill in a sentence, such as *Total cost* **per** *square foot*, or *Total
 cost* **share of** *Total cost*, only *Electric*. The formula it writes is
 shown underneath. Select **Edit as formula** to take it further.
 
+You can also divide by time: *Total cost* **per** *month*. Choose **day**,
+**month** or **year**.
+
 ![The Guided tab: Total cost as a share of Total cost, only Electric, with the formula it writes](/images/reports/13-measure-guided.png)
 
 ### Templates
@@ -40,6 +43,8 @@ your data supports.
 | **Cost per sq ft** | Total cost over the area of the sites that have one. |
 | **Usage per occupant** | Total usage over the occupancy of the sites. |
 | **Cost per site** | Total cost over the number of sites. |
+| **Cost per day** | Total cost over the calendar days in the months that have bills. |
+| **Cost per month** | Total cost over the months that have bills. |
 | **Electric share of cost** | How much of the total cost is for one service. |
 | **Cost per bill** | Total cost over the number of bill lines. |
 | **Cost spread** | How much bill line costs vary. |
@@ -70,10 +75,13 @@ Some formulas to start from:
 | Each row's share of the whole report | `DIVIDE([Total cost], TOTAL([Total cost]))` |
 | 90th percentile bill | `PERCENTILE(total_cost, 0.9)` |
 | Cost at office sites | `SUMIF(total_cost, Sites[building_type] = 'Office')` |
+| Cost per month | `DIVIDE([Total cost], MONTHS())` |
+| Cost per square foot per month | `DIVIDE(DIVIDE(SUMIF(total_cost, Sites[area] > 0), SUM(Sites[area])), MONTHS())` |
 
 There are functions for totals and conditions (`SUMIF`, `COUNTIF`), statistics
 (`MEDIAN`, `STDEV_S`, `CORREL`, `SLOPE`), math (`ROUND`, `POWER`, `LOG`,
-`CAGR`) and logic (`IF`, `CASE`, `COALESCE`).
+`CAGR`), logic (`IF`, `CASE`, `COALESCE`) and time (`DAYS`, `MONTHS`,
+`YEARS`).
 
 ## How measures are calculated
 
@@ -105,6 +113,19 @@ site's profile.
 
 You need access to your organization's site profiles to see or build these
 measures.
+
+### Measures per day, month or year
+
+- Only months that have bills count. A site with 9 months of bills is divided
+  by 9, even in a 12-month report.
+- Days are the calendar days in those months, not the billing days on each
+  bill, so a cost per day is an average.
+- A year is 12 months that have bills, so 9 months count as 0.75 of a year.
+- A filter in the sentence applies to the months too. *Total cost* **per**
+  *month*, only *Natural Gas*, divides by the months that have gas bills.
+- In a formula, add a condition to count only the months that match, such as
+  `MONTHS(service_type = 'Natural Gas')`.
+- The total row counts each month once, however many sites were billed.
 
 ## Change a measure
 
